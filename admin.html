@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - KoiStream</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="admin-container">
+    <aside class="admin-sidebar">
+        <div class="sidebar-logo">
+            <i class="fas fa-fish"></i>
+            <h2>Koi<span>Stream</span></h2>
+            <span class="admin-badge">Admin Panel</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#" class="nav-item active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i><span>Dashboard</span></a>
+            <a href="#" class="nav-item" data-tab="products"><i class="fas fa-box"></i><span>Kelola Produk</span></a>
+            <a href="#" class="nav-item" data-tab="orders"><i class="fas fa-shopping-cart"></i><span>Pesanan</span></a>
+            <a href="#" class="nav-item" data-tab="users"><i class="fas fa-users"></i><span>Customer</span></a>
+        </nav>
+        <div class="sidebar-footer">
+            <a href="index.html" class="logout-btn"><i class="fas fa-store"></i><span>Lihat Toko</span></a>
+        </div>
+    </aside>
+
+    <main class="admin-main">
+        <div class="admin-header">
+            <div class="header-title"><h1 id="pageTitle">Dashboard</h1><p>Selamat datang, Admin</p></div>
+            <div class="admin-profile"><i class="fas fa-user-shield"></i><span>Admin KoiStream</span></div>
+        </div>
+
+        <div class="admin-content">
+            <!-- Dashboard Tab -->
+            <div id="dashboardTab" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-box"></i></div><div class="stat-info"><h3 id="totalProducts">0</h3><p>Total Produk</p></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-users"></i></div><div class="stat-info"><h3 id="totalUsers">0</h3><p>Total Customer</p></div></div>
+                    <div class="stat-card"><div class="stat-icon"><i class="fas fa-chart-line"></i></div><div class="stat-info"><h3 id="totalValue">Rp 0</h3><p>Nilai Inventaris</p></div></div>
+                </div>
+            </div>
+
+            <!-- Kelola Produk Tab -->
+            <div id="productsTab" class="tab-content">
+                <div class="products-header"><h2><i class="fas fa-box"></i> Manajemen Produk</h2><button class="btn-primary" id="addProductBtn"><i class="fas fa-plus"></i> Tambah Produk</button></div>
+                
+                <div class="admin-filters">
+                    <div class="search-box"><i class="fas fa-search"></i><input type="text" id="searchProduct" placeholder="Cari produk..."></div>
+                    <select id="categoryFilter" class="filter-select"><option value="all">Semua Kategori</option><option value="kohaku">Kohaku</option><option value="sanke">Sanke</option><option value="showa">Showa</option><option value="tancho">Tancho</option><option value="ogon">Ogon</option><option value="matsuba">Matsuba</option></select>
+                </div>
+
+                <div class="products-table-container">
+                    <table class="products-table"><thead><tr><th>Gambar</th><th>Nama</th><th>Kategori</th><th>Harga</th><th>Aksi</th></tr></thead><tbody id="productsTableBody"></tbody></table>
+                </div>
+            </div>
+
+            <div id="ordersTab" class="tab-content"><div class="empty-state"><i class="fas fa-inbox"></i><p>Belum ada pesanan</p></div></div>
+            <div id="usersTab" class="tab-content"><div id="usersList"></div></div>
+        </div>
+    </main>
+</div>
+
+<!-- Modal Tambah/Edit Produk -->
+<div id="productModal" class="modal">
+    <div class="modal-content" style="max-width: 500px;">
+        <span class="modal-close" id="closeProductModal">&times;</span>
+        <h3 id="modalProductTitle">Tambah Produk Baru</h3>
+        <form id="productForm">
+            <input type="hidden" id="productId">
+            <div class="form-group"><label>Nama Produk</label><input type="text" id="productName" required></div>
+            <div class="form-group"><label>Deskripsi</label><textarea id="productDesc" rows="3" required></textarea></div>
+            <div class="form-group"><label>Kategori</label><select id="productCategory" required><option value="kohaku">Kohaku</option><option value="sanke">Sanke</option><option value="showa">Showa</option><option value="tancho">Tancho</option><option value="ogon">Ogon</option><option value="matsuba">Matsuba</option></select></div>
+            <div class="form-group"><label>Harga (Rp)</label><input type="number" id="productPrice" required></div>
+            <div class="form-group"><label>Badge/Label</label><input type="text" id="productBadge" placeholder="Best Seller, Premium, dll"></div>
+            <div class="form-group"><label>URL Gambar</label><input type="text" id="productImage" placeholder="https://... atau images/nama.jpg"></div>
+            <button type="submit" class="btn-primary btn-full">Simpan Produk</button>
+        </form>
+    </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

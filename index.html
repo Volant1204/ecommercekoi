@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KoiStream - Ikan Hias Koi Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="navbar">
+    <div class="container nav-container">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-fish"></i></div>
+            <div class="logo-text">
+                <h1>Koi<span>Stream</span></h1>
+                <span>Premium Koi Paradise</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="nav-link active" data-page="home">Beranda</a>
+            <a href="#" class="nav-link" data-page="collection">Koleksi</a>
+            <a href="#" class="nav-link" data-page="about">Tentang</a>
+            <div class="cart-icon" id="cartIconBtn">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+            <div id="accountWidget" class="account-info">
+                <div class="avatar" id="avatarIcon"><i class="fas fa-user"></i></div>
+                <div class="user-details">
+                    <div class="user-name" id="displayName">Tamubelas</div>
+                    <div class="user-status" id="displayStatus">Belum login</div>
+                </div>
+            </div>
+            <button id="loginModalBtn" class="login-btn"><i class="fas fa-key"></i><span>Masuk / Daftar</span></button>
+            <a href="admin.html" class="admin-link"><i class="fas fa-user-shield"></i></a>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="mainContent">
+    <div id="homePage">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="hero-badge"><i class="fas fa-star"></i> Premium Quality Since 2015</div>
+                <h2>Keindahan <span class="gradient-text">Koi</span>,<br>Ketenangan di <span class="highlight">Rumah</span> Anda</h2>
+                <p>Koleksi ikan koi terbaik dari peternakan tersertifikasi Jepang & Lokal.</p>
+                <div class="hero-stats">
+                    <div class="stat"><span class="stat-number" id="statProducts">0</span><span class="stat-label">Koi Terjual</span></div>
+                    <div class="stat"><span class="stat-number">98%</span><span class="stat-label">Kepuasan</span></div>
+                    <div class="stat"><span class="stat-number">24/7</span><span class="stat-label">Support</span></div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="exploreBtn">Jelajahi Koi <i class="fas fa-arrow-right"></i></button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="floating-card card-1"><i class="fas fa-trophy"></i><span>Best Seller</span></div>
+                <div class="floating-card card-2"><i class="fas fa-shield-alt"></i><span>Garansi Sehat</span></div>
+                <div class="koi-animation"><i class="fas fa-fish"></i><i class="fas fa-fish"></i><i class="fas fa-fish"></i></div>
+            </div>
+        </div>
+
+        <div class="categories-section">
+            <div class="section-header">
+                <h3 class="section-title">Kategori <span class="gradient-text">Populer</span></h3>
+                <a href="#" class="view-all" data-page="collection">Lihat Semua <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="categories-grid" id="categoriesGrid"></div>
+        </div>
+
+        <div class="products-section">
+            <div class="section-header">
+                <h3 class="section-title">✨ Koi <span class="gradient-text">Unggulan</span> Kami</h3>
+                <p class="section-subtitle">Pilihan terbaik dari ribuan koleksi koi premium</p>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+        </div>
+    </div>
+
+    <div id="collectionPage" style="display: none;">
+        <div class="collection-hero">
+            <h1>Koleksi <span class="gradient-text">Koi Premium</span></h1>
+            <p>Temukan berbagai jenis ikan koi berkualitas dari koleksi terbaik kami</p>
+        </div>
+        <div class="filter-section">
+            <div class="search-bar"><i class="fas fa-search"></i><input type="text" id="searchInput" placeholder="Cari koi..."></div>
+            <div class="filter-group">
+                <div class="filter-label"><i class="fas fa-filter"></i> Filter Kategori:</div>
+                <div class="filter-buttons" id="filterButtons"></div>
+            </div>
+            <div class="sort-group">
+                <div class="filter-label"><i class="fas fa-sort"></i> Urutkan:</div>
+                <select id="sortSelect"><option value="default">Default</option><option value="price-asc">Harga: Termurah</option><option value="price-desc">Harga: Termahal</option><option value="name-asc">Nama: A-Z</option></select>
+            </div>
+        </div>
+        <div class="collection-stats"><span id="productCount">0</span> produk ditemukan</div>
+        <div class="product-grid" id="collectionGrid"></div>
+    </div>
+</div>
+
+<div class="newsletter">
+    <div class="container newsletter-container">
+        <div class="newsletter-content">
+            <i class="fas fa-envelope-open-text"></i>
+            <h3>Dapatkan Update Koleksi Terbaru</h3>
+            <p>Berlangganan newsletter untuk info promo dan koi premium terbaru</p>
+            <div class="newsletter-form"><input type="email" placeholder="Email Anda"><button>Berlangganan <i class="fas fa-paper-plane"></i></button></div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo"><i class="fas fa-fish"></i><h3>Koi<span>Stream</span></h3></div>
+                <p>Menyediakan ikan koi premium berkualitas tinggi.</p>
+                <div class="social-links"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook"></i></a><a href="#"><i class="fab fa-youtube"></i></a></div>
+            </div>
+            <div class="footer-col"><h4>Tautan Cepat</h4><ul><li><a href="#">Tentang Kami</a></li><li><a href="#">Kebijakan Privasi</a></li><li><a href="#">FAQ</a></li></ul></div>
+            <div class="footer-col"><h4>Kontak Kami</h4><ul><li><i class="fas fa-phone"></i> +62 812-3456-7890</li><li><i class="fas fa-envelope"></i> info@koistream.com</li></ul></div>
+        </div>
+        <div class="footer-bottom"><p>© 2025 KoiStream — All rights reserved.</p></div>
+    </div>
+</footer>
+
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <span class="modal-close" id="closeModalBtn">&times;</span>
+        <div class="modal-icon"><i class="fas fa-fish"></i></div>
+        <h3 id="modalTitle">Masuk Akun</h3>
+        <div id="loginForm">
+            <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="loginEmail" placeholder="email@contoh.com"></div>
+            <div class="form-group"><label><i class="fas fa-lock"></i> Kata Sandi</label><input type="password" id="loginPassword" placeholder="******"></div>
+            <button id="submitLoginBtn" class="btn-primary btn-full">Masuk</button>
+            <div class="switch-text">Belum punya akun? <span class="switch-link" id="toRegisterBtn">Daftar Sekarang</span></div>
+        </div>
+        <div id="registerForm" style="display: none;">
+            <div class="form-group"><label><i class="fas fa-user"></i> Nama Lengkap</label><input type="text" id="regName" placeholder="Budi Santoso"></div>
+            <div class="form-group"><label><i class="fas fa-envelope"></i> Email</label><input type="email" id="regEmail" placeholder="email@contoh.com"></div>
+            <div class="form-group"><label><i class="fas fa-lock"></i> Kata Sandi</label><input type="password" id="regPassword" placeholder="Minimal 4 karakter"></div>
+            <button id="submitRegisterBtn" class="btn-primary btn-full">Daftar Akun</button>
+            <div class="switch-text">Sudah punya akun? <span class="switch-link" id="toLoginBtn">Masuk disini</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="toastMessage" class="toast-msg"></div>
+<script src="script.js"></script>
+</body>
+</html>
